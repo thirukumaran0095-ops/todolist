@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace - Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo"><span class="logo-icon">&#10022;</span> StudySpace</div>
+        <button id="themeBtn" class="theme-btn">&#9790; Dark Mode</button>
+    </header>
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <span class="welcome-label">STUDENT WORKSPACE</span>
+                <h1>My Study Planner</h1>
+                <p>Stay organized, manage your studies and achieve your goals.</p>
+            </div>
+            <div class="date-box"><span>Today's Date</span>
+                <h3 id="currentDate"></h3>
+            </div>
+        </section>
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon purple">&#128203;</div>
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">&#10003;</div>
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">&#9719;</div>
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">!</div>
+                <p>Overdue</p>
+                <h2 id="overdueTasks">0</h2>
+            </div>
+        </section>
+
+        <section class="progress-card">
+            <div class="progress-header">
+                <div>
+                    <h3>Study Progress</h3>
+                    <p>Track your task completion</p>
+                </div>
+                <h2 id="progressText">0%</h2>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <p id="progressMessage">Start adding tasks to begin your journey!</p>
+        </section>
+        <section class="workspace">
+            <div class="card form-card">
+                <h2 id="formTitle">Create New Task</h2>
+                <p class="subtitle">Plan your next academic activity.</p>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="e.g. Complete Java assignment" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="e.g. Computer Science" required>
+                    </div>
+                    <div class="form-group"><label for="category">Category</label><select id="category">
+                            <option>Assignment</option>
+                            <option>Exam</option>
+                            <option>Project</option>
+                            <option>Homework</option>
+                            <option>Revision</option>
+                            <option>Personal</option>
+                        </select></div>
+                    <div class="form-group"><label for="priority">Priority</label><select id="priority">
+                            <option value="Low">Low Priority</option>
+                            <option value="Medium" selected>Medium Priority</option>
+                            <option value="High">High Priority</option>
+                        </select></div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                    <div class="form-group">
+
+                        <label for="description">Notes (Optional)</label>
+                        <textarea id="description" rows="3" placeholder="Add important details...">
+</textarea>
+                    </div>
+                    <button type="submit" class="primary-btn" id="submitBtn">+ Add Task</button>
+                    <button type="button" id="cancelBtn" class="cancel-btn hidden">Cancel Editing</button>
+                </form>
+            </div>
+            <div class="card tasks-card">
+                <div class="section-header">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p class="subtitle">Manage your academic activities</p>
+                    </div>
+                    <span id="taskCount" class="count-badge">0 Tasks</span>
+                </div>
+                <input type="search" id="searchInput" placeholder="Search tasks or subjects..." class="search-input"
+                    aria-label="Search tasks">
+                <div class="filters">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="All">All Status</option>
+                        <option>Pending</option>
+                        <option>Completed</option>
+                        <option>Overdue</option>
+                    </select>
+                    <select id="priorityFilter" aria-label="Filter by priority">
+                        <option value="All">All Priorities</option>
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                    <select id="sortFilter" aria-label="Sort tasks">
+                        <option value="Newest">Newest First</option>
+                        <option value="Oldest">Oldest First</option>
+                        <option value="DueDate">Due Date</option>
+                        <option>Priority</option>
+                    </select>
+                </div>
+                <div id="taskList"></div>
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">&#128221;</div>
+                    <h3>No tasks found</h3>
+                    <p>Add a new task or change your filters.</p>
+
+                </div>
+                <button id="clearCompleted" class="clear-btn">Clear Completed Tasks</button>
+            </div>
+        </section>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <footer>StudySpace &#169; 2026 | Designed for Students</footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
